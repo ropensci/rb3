@@ -15,7 +15,7 @@ LazyData: true
 Depends:
     R (>= 4.1.0),
 Imports:
-    bizdays,
+    bizdays (>= 1.0.19),
     stringr,
     stringi,
     cli,

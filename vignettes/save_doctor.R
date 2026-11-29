@@ -19,13 +19,13 @@ dates <- dates[!dates %in% as.Date(c("2024-01-15", "2024-01-16", "2024-01-17"))]
 fetch_marketdata("b3-reference-rates", refdate = dates)
 
 doc_input <- doctor_output("b3-reference-rates")
-doc_to <- doctor_output("b3-reference-rates", calendar = "Brazil/B3", to = "2024-02-09")
-doc_staging <- doctor_output("b3-reference-rates", layer = "staging", calendar = "Brazil/B3")
+doc_to <- doctor_output("b3-reference-rates", to = "2024-02-09")
+doc_staging <- doctor_output("b3-reference-rates", layer = "staging")
 
 # Christmas week 2024: B3 was closed on Dec 24, the Brazil/ANBIMA calendar is open
 fetch_marketdata("b3-reference-rates", refdate = bizseq("2024-12-23", "2024-12-27", "Brazil/ANBIMA"))
-doc_xmas_anbima <- doctor_output("b3-reference-rates", from = "2024-12-23", to = "2024-12-27")
-doc_xmas_b3 <- doctor_output("b3-reference-rates", from = "2024-12-23", to = "2024-12-27", calendar = "Brazil/B3")
+doc_xmas_anbima <- doctor_output("b3-reference-rates", from = "2024-12-23", to = "2024-12-27", calendar = "Brazil/ANBIMA")
+doc_xmas_b3 <- doctor_output("b3-reference-rates", from = "2024-12-23", to = "2024-12-27")
 
 doc_health <- doctor_output()
 
