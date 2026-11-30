@@ -1,5 +1,6 @@
 # rb3 (development version)
 
+* `maturitycode2date()` now accepts a vector `refdate` and handles mixed 3- and 4-character codes (#160).
 * New function `rb3_doctor()` checks the health of the cache (#77). With a template, it finds the gaps in
   the time series of a dataset layer (`input` or `staging`): the business days with no data, each with a
   reason (never fetched, download failed, not read, no data, or read but not in the layer), so missing
