@@ -13,7 +13,8 @@ maturity of futures contracts.}
 \item{expr}{a string which indicates the day to use in maturity date, default is "first day".
 See \code{bizdays::getdate} for more details on this argument}
 
-\item{refdate}{reference date to be passed. It is necessary to convert old
+\item{refdate}{reference date to be passed; may be a single date or a vector
+with the same length as \code{x}. It is necessary to convert old
 maturities like JAN0, that can be Jan/2000 or Jan/2010. If \code{refdate}
 is greater that 2001-01-01 JAN0 is converted to Jan/2010, otherwise,
 Jan/2000.}
