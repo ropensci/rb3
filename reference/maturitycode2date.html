@@ -63,7 +63,8 @@ See <code><a href="http://wilsonfreitas.github.io/R-bizdays/reference/getdate.ht
 
 
 <dt id="arg-refdate">refdate<a class="anchor" aria-label="anchor" href="#arg-refdate"></a></dt>
-<dd><p>reference date to be passed. It is necessary to convert old
+<dd><p>reference date to be passed; may be a single date or a vector
+with the same length as <code>x</code>. It is necessary to convert old
 maturities like JAN0, that can be Jan/2000 or Jan/2010. If <code>refdate</code>
 is greater that 2001-01-01 JAN0 is converted to Jan/2010, otherwise,
 Jan/2000.</p></dd>

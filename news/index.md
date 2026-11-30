@@ -2,6 +2,10 @@
 
 ## rb3 (development version)
 
+- [`maturitycode2date()`](https://ropensci.github.io/rb3/reference/maturitycode2date.md)
+  now accepts a vector `refdate` and handles mixed 3- and 4-character
+  codes ([\#160](https://github.com/ropensci/rb3/issues/160)).
+
 - New function
   [`rb3_doctor()`](https://ropensci.github.io/rb3/reference/rb3_doctor.md)
   checks the health of the cache
