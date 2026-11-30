@@ -257,7 +257,7 @@ data that most <code>*_get()</code> functions return. The two can
 differ, for example when a staging layer was not rebuilt after new
 downloads.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, layer <span class="op">=</span> <span class="st">"staging"</span>, calendar <span class="op">=</span> <span class="st">"Brazil/B3"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, layer <span class="op">=</span> <span class="st">"staging"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>━━ Cache doctor: b3-reference-rates (staging)
 ℹ Period 2024-01-02 to 2024-01-31, 22 business days, 19 with data
 ✖ 2024-01-15 to 2024-01-17 (3 days): never fetched
@@ -269,7 +269,7 @@ not reported. Use <code>from</code> and <code>to</code> to choose the
 period, for example <code>to = Sys.Date()</code> to see the recent dates
 you have not fetched yet:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, calendar <span class="op">=</span> <span class="st">"Brazil/B3"</span>, to <span class="op">=</span> <span class="st">"2024-02-09"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, to <span class="op">=</span> <span class="st">"2024-02-09"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>━━ Cache doctor: b3-reference-rates (input)
 ℹ Period 2024-01-02 to 2024-02-09, 29 business days, 19 with data
 ✖ 2024-01-15 to 2024-01-17 (3 days): never fetched
@@ -306,32 +306,33 @@ you have not fetched yet:</p>
 <p>The expected dates come from a <code>bizdays</code> calendar. By
 default the doctor uses the calendar of the template (the
 <code>calendar</code> field of its YAML file). All built-in templates
-with a time series use <code>Brazil/B3</code>, the days B3 is open,
-except <code>b3-reference-rates</code>, which uses
-<code>Brazil/ANBIMA</code>. A value passed in <code>calendar</code>
-overrides the template’s calendar. A template without a calendar, such
-as one you wrote yourself, needs the <code>calendar</code> argument:</p>
+with a time series use <code>Brazil/B3</code>, the days B3 is open. A
+value passed in <code>calendar</code> overrides the template’s calendar.
+A template without a calendar, such as one you wrote yourself, needs the
+<code>calendar</code> argument:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"my-template"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error: Template my-template defines no calendar: pass one in `calendar`,</span></span>
 <span><span class="co">#&gt; e.g. `calendar = "Brazil/B3"`</span></span>
 <span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"my-template"</span>, calendar <span class="op">=</span> <span class="st">"Brazil/B3"</span><span class="op">)</span></span></code></pre></div>
 <p>The calendar matters: a day that the calendar says is open but the
-exchange was closed shows up as a gap. <code>b3-reference-rates</code>
-uses <code>Brazil/ANBIMA</code>, which is open on December 24, when B3
-is closed. In the Christmas week of 2024, the download for that day
-failed (B3 sent an empty file):</p>
+exchange was closed shows up as a gap. The <code>Brazil/ANBIMA</code>
+calendar is open on December 24, when B3 is closed. In the Christmas
+week of 2024, the download of <code>b3-reference-rates</code> for that
+day failed (B3 sent an empty file), so checking it with
+<code>Brazil/ANBIMA</code> shows a gap:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/fetch_marketdata.html">fetch_marketdata</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, refdate <span class="op">=</span> <span class="fu"><a href="http://wilsonfreitas.github.io/R-bizdays/reference/bizseq.html" class="external-link">bizseq</a></span><span class="op">(</span><span class="st">"2024-12-23"</span>, <span class="st">"2024-12-27"</span>, <span class="st">"Brazil/ANBIMA"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, from <span class="op">=</span> <span class="st">"2024-12-23"</span>, to <span class="op">=</span> <span class="st">"2024-12-27"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, from <span class="op">=</span> <span class="st">"2024-12-23"</span>, to <span class="op">=</span> <span class="st">"2024-12-27"</span>, calendar <span class="op">=</span> <span class="st">"Brazil/ANBIMA"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>━━ Cache doctor: b3-reference-rates (input)
 ℹ Period 2024-12-23 to 2024-12-27, 4 business days, 3 with data
 ✖ 2024-12-24 (1 day): download failed
 ✔ No stale records
 ✔ No records without raw files</code></pre>
-<p>With the B3 calendar the gap goes away:</p>
+<p>With the template’s calendar, <code>Brazil/B3</code>, there is no
+gap:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, from <span class="op">=</span> <span class="st">"2024-12-23"</span>, to <span class="op">=</span> <span class="st">"2024-12-27"</span>, calendar <span class="op">=</span> <span class="st">"Brazil/B3"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rb3_doctor.html">rb3_doctor</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, from <span class="op">=</span> <span class="st">"2024-12-23"</span>, to <span class="op">=</span> <span class="st">"2024-12-27"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>━━ Cache doctor: b3-reference-rates (input)
 ℹ Period 2024-12-23 to 2024-12-27, 3 business days, 3 with data
 ✔ No gaps

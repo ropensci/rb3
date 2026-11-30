@@ -28,6 +28,18 @@
   [`rb3_doctor()`](https://ropensci.github.io/rb3/reference/rb3_doctor.md)
   no longer needs the `calendar` argument for them.
 
+- `b3-reference-rates` now uses the `Brazil/B3` calendar instead of
+  `Brazil/ANBIMA`, like the other time-series templates.
+  [`rb3_doctor()`](https://ropensci.github.io/rb3/reference/rb3_doctor.md)
+  no longer reports days B3 was closed (such as December 24) as gaps,
+  and
+  [`yc_brl_with_futures_get()`](https://ropensci.github.io/rb3/reference/superdataset.md),
+  [`yc_usd_with_futures_get()`](https://ropensci.github.io/rb3/reference/superdataset.md)
+  and
+  [`yc_ipca_with_futures_get()`](https://ropensci.github.io/rb3/reference/superdataset.md)
+  adjust futures maturities with the B3 calendar. rb3 now requires
+  bizdays \>= 1.0.19, whose `Brazil/B3` calendar goes past 2026.
+
 - Reading the download records is much faster
   ([`dget()`](https://rdrr.io/r/base/dput.html) on a text connection
   replaced by [`parse()`](https://rdrr.io/r/base/parse.html)).

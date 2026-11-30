@@ -151,7 +151,7 @@ was not rebuilt after new downloads.
 
 ``` r
 
-rb3_doctor("b3-reference-rates", layer = "staging", calendar = "Brazil/B3")
+rb3_doctor("b3-reference-rates", layer = "staging")
 ```
 
     ━━ Cache doctor: b3-reference-rates (staging)
@@ -167,7 +167,7 @@ recent dates you have not fetched yet:
 
 ``` r
 
-rb3_doctor("b3-reference-rates", calendar = "Brazil/B3", to = "2024-02-09")
+rb3_doctor("b3-reference-rates", to = "2024-02-09")
 ```
 
     ━━ Cache doctor: b3-reference-rates (input)
@@ -211,8 +211,7 @@ fetch_marketdata("b3-cotahist-yearly", year = years)
 The expected dates come from a `bizdays` calendar. By default the doctor
 uses the calendar of the template (the `calendar` field of its YAML
 file). All built-in templates with a time series use `Brazil/B3`, the
-days B3 is open, except `b3-reference-rates`, which uses
-`Brazil/ANBIMA`. A value passed in `calendar` overrides the template’s
+days B3 is open. A value passed in `calendar` overrides the template’s
 calendar. A template without a calendar, such as one you wrote yourself,
 needs the `calendar` argument:
 
@@ -225,15 +224,15 @@ rb3_doctor("my-template", calendar = "Brazil/B3")
 ```
 
 The calendar matters: a day that the calendar says is open but the
-exchange was closed shows up as a gap. `b3-reference-rates` uses
-`Brazil/ANBIMA`, which is open on December 24, when B3 is closed. In the
-Christmas week of 2024, the download for that day failed (B3 sent an
-empty file):
+exchange was closed shows up as a gap. The `Brazil/ANBIMA` calendar is
+open on December 24, when B3 is closed. In the Christmas week of 2024,
+the download of `b3-reference-rates` for that day failed (B3 sent an
+empty file), so checking it with `Brazil/ANBIMA` shows a gap:
 
 ``` r
 
 fetch_marketdata("b3-reference-rates", refdate = bizseq("2024-12-23", "2024-12-27", "Brazil/ANBIMA"))
-rb3_doctor("b3-reference-rates", from = "2024-12-23", to = "2024-12-27")
+rb3_doctor("b3-reference-rates", from = "2024-12-23", to = "2024-12-27", calendar = "Brazil/ANBIMA")
 ```
 
     ━━ Cache doctor: b3-reference-rates (input)
@@ -242,11 +241,11 @@ rb3_doctor("b3-reference-rates", from = "2024-12-23", to = "2024-12-27")
     ✔ No stale records
     ✔ No records without raw files
 
-With the B3 calendar the gap goes away:
+With the template’s calendar, `Brazil/B3`, there is no gap:
 
 ``` r
 
-rb3_doctor("b3-reference-rates", from = "2024-12-23", to = "2024-12-27", calendar = "Brazil/B3")
+rb3_doctor("b3-reference-rates", from = "2024-12-23", to = "2024-12-27")
 ```
 
     ━━ Cache doctor: b3-reference-rates (input)
